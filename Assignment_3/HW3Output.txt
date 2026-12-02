@@ -1,0 +1,123 @@
+-- listing properties --
+KeyValueDelimiter=:
+FieldDelimiter=,
+LogFileName=HW3Output.txt
+
+---- Verifying equals() and hashCode() are consistent ----
+Equivalent:   Car - Engine Size: 4 | Power Source GASOLINE (hashCode -1078404092) and Car - Engine Size: 4 | Power Source GASOLINE (hashCode -1078404092)
+  equals() returned: true
+  same hashCode: true
+Inequivalent: Car - Engine Size: 4 | Power Source GASOLINE (hashCode -1078404092) and Car - Engine Size: 60 | Power Source DEISEL (hashCode 1864964837)
+  equals() returned: false
+  same hashCode: false
+  Car is consistent
+Equivalent:   Boat - Boat Length: 100 | Power Source: FUELOIL (hashCode 911698835) and Boat - Boat Length: 100 | Power Source: FUELOIL (hashCode 911698835)
+  equals() returned: true
+  same hashCode: true
+Inequivalent: Boat - Boat Length: 100 | Power Source: FUELOIL (hashCode 911698835) and Boat - Boat Length: 42 | Power Source: ELECTRICITY (hashCode -1755350345)
+  equals() returned: false
+  same hashCode: false
+  Boat is consistent
+Equivalent:   Bus - Bus Length: 300 | Power Source DEISEL (hashCode 1864965077) and Bus - Bus Length: 300 | Power Source DEISEL (hashCode 1864965077)
+  equals() returned: true
+  same hashCode: true
+Inequivalent: Bus - Bus Length: 300 | Power Source DEISEL (hashCode 1864965077) and Bus - Bus Length: 500 | Power Source GASOLINE (hashCode -1078403596)
+  equals() returned: false
+  same hashCode: false
+  Bus is consistent
+
+---- Reading OwnerVehicle.txt ----
+Line 3 - Invalid line, expected an Owner and a Vehicle
+Line 4 - Invalid Owner
+Line 4 - Invalid boat information
+Line 5 - Invalid line, expected an Owner and a Vehicle
+Line 7 - Invalid Owner
+Line 7 - Invalid boat information
+Line 10 - Invalid line, expected an Owner and a Vehicle
+Line 11 - Invalid engine size -98: must be between 1 and 199
+edu.monmouth.vehicle.CarException: Invalid engine size -98: must be between 1 and 199
+	at Assignment_1/edu.monmouth.vehicle.Car.setEngineSize(Car.java:20)
+	at Assignment_1/edu.monmouth.vehicle.Car.<init>(Car.java:10)
+	at Assignment_1/edu.monmouth.hw3.HW3.createVehicle(HW3.java:286)
+	at Assignment_1/edu.monmouth.hw3.HW3.readDataFile(HW3.java:227)
+	at Assignment_1/edu.monmouth.hw3.HW3.main(HW3.java:34)
+Line 12 - Invalid car information
+Line 13 - Invalid boat length 81902: must be between 1 and 1300
+edu.monmouth.vehicle.BoatException: Invalid boat length 81902: must be between 1 and 1300
+	at Assignment_1/edu.monmouth.vehicle.Boat.setBoatLength(Boat.java:20)
+	at Assignment_1/edu.monmouth.vehicle.Boat.<init>(Boat.java:10)
+	at Assignment_1/edu.monmouth.hw3.HW3.createVehicle(HW3.java:304)
+	at Assignment_1/edu.monmouth.hw3.HW3.readDataFile(HW3.java:227)
+	at Assignment_1/edu.monmouth.hw3.HW3.main(HW3.java:34)
+
+---- Number of key-value pairs ----
+9
+
+---- All keys and values ----
+Key: Name: Tim Berners-Lee| Year Of Birth: 1955 - Value: Boat - Boat Length: 300 | Power Source: ELECTRICITY
+Key: Name: Guido van Rossum| Year Of Birth: 1956 - Value: Car - Engine Size: 10 | Power Source ELECTRICITY
+Key: Name: Dennis Ritchie| Year Of Birth: 1941 - Value: Boat - Boat Length: 42 | Power Source: ELECTRICITY
+Key: Name: John von Neumann| Year Of Birth: 1903 - Value: Car - Engine Size: 6 | Power Source FUELOIL
+Key: Name: Ada Lovelace| Year Of Birth: 1815 - Value: Car - Engine Size: 6 | Power Source DEISEL
+Key: Name: Brian Kernighan| Year Of Birth: 1942 - Value: Car - Engine Size: 4 | Power Source GASOLINE
+Key: Name: Grace Hopper| Year Of Birth: 1906 - Value: Boat - Boat Length: 100 | Power Source: GASOLINE
+Key: Name: Alan Turing| Year Of Birth: 1912 - Value: Car - Engine Size: 4 | Power Source GASOLINE
+Key: Name: Bjarne Stroustrup| Year Of Birth: 1950 - Value: Car - Engine Size: 9 | Power Source FUELOIL
+
+---- Owner that IS in the HashMap ----
+Owner - Name: Alan Turing| Year Of Birth: 1912
+containsKey() returned: true
+remove() returned: Car - Engine Size: 4 | Power Source GASOLINE
+
+---- All keys and values after the remove ----
+Key: Name: Tim Berners-Lee| Year Of Birth: 1955 - Value: Boat - Boat Length: 300 | Power Source: ELECTRICITY
+Key: Name: Guido van Rossum| Year Of Birth: 1956 - Value: Car - Engine Size: 10 | Power Source ELECTRICITY
+Key: Name: Dennis Ritchie| Year Of Birth: 1941 - Value: Boat - Boat Length: 42 | Power Source: ELECTRICITY
+Key: Name: John von Neumann| Year Of Birth: 1903 - Value: Car - Engine Size: 6 | Power Source FUELOIL
+Key: Name: Ada Lovelace| Year Of Birth: 1815 - Value: Car - Engine Size: 6 | Power Source DEISEL
+Key: Name: Brian Kernighan| Year Of Birth: 1942 - Value: Car - Engine Size: 4 | Power Source GASOLINE
+Key: Name: Grace Hopper| Year Of Birth: 1906 - Value: Boat - Boat Length: 100 | Power Source: GASOLINE
+Key: Name: Bjarne Stroustrup| Year Of Birth: 1950 - Value: Car - Engine Size: 9 | Power Source FUELOIL
+
+---- Owner that IS NOT in the HashMap ----
+Owner - Name: Linus Torvalds| Year Of Birth: 1969
+containsKey() returned: false
+remove() returned: null
+
+---- All keys in the HashSet ----
+Key: Name: Tim Berners-Lee| Year Of Birth: 1955
+Key: Name: Guido van Rossum| Year Of Birth: 1956
+Key: Name: Dennis Ritchie| Year Of Birth: 1941
+Key: Name: John von Neumann| Year Of Birth: 1903
+Key: Name: Ada Lovelace| Year Of Birth: 1815
+Key: Name: Brian Kernighan| Year Of Birth: 1942
+Key: Name: Grace Hopper| Year Of Birth: 1906
+Key: Name: Bjarne Stroustrup| Year Of Birth: 1950
+
+---- Owner that IS in the HashSet ----
+Owner - Name: Grace Hopper| Year Of Birth: 1906
+contains() returned: true
+remove() returned: true
+
+---- All keys in the HashSet after the remove ----
+Key: Name: Tim Berners-Lee| Year Of Birth: 1955
+Key: Name: Guido van Rossum| Year Of Birth: 1956
+Key: Name: Dennis Ritchie| Year Of Birth: 1941
+Key: Name: John von Neumann| Year Of Birth: 1903
+Key: Name: Ada Lovelace| Year Of Birth: 1815
+Key: Name: Brian Kernighan| Year Of Birth: 1942
+Key: Name: Bjarne Stroustrup| Year Of Birth: 1950
+
+---- Owner that IS NOT in the HashSet ----
+Owner - Name: Linus Torvalds| Year Of Birth: 1969
+contains() returned: false
+remove() returned: false
+
+---- All keys in the HashSet (unchanged) ----
+Key: Name: Tim Berners-Lee| Year Of Birth: 1955
+Key: Name: Guido van Rossum| Year Of Birth: 1956
+Key: Name: Dennis Ritchie| Year Of Birth: 1941
+Key: Name: John von Neumann| Year Of Birth: 1903
+Key: Name: Ada Lovelace| Year Of Birth: 1815
+Key: Name: Brian Kernighan| Year Of Birth: 1942
+Key: Name: Bjarne Stroustrup| Year Of Birth: 1950
